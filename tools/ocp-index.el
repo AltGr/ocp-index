@@ -2,7 +2,7 @@
 ;; (https://github.com/auto-complete/auto-complete) and ocp-index
 
 (provide 'ocp-index)
-(require 'cl)
+(require 'cl-lib)
 
 ;; Customize defs
 
@@ -108,14 +108,14 @@
        (name (file-name-sans-extension file))
        (current-module (concat (upcase (substring name 0 1))
                                (substring name 1)))
-       (cmd (list* cmd ocp-index-options
+       (cmd (cl-list* cmd ocp-index-options
                    "--full-open" current-module
                    "--context" (concat file ":-")
                    args)))
     (when ocp-index-debug
       (message "%s" (mapconcat
                      (lambda (s) (format "%S" s))
-                     (list* ocp-index-path cmd) " ")))
+                     (cl-list* ocp-index-path cmd) " ")))
     cmd))
 
 (defun ocp-index-run (cmd &rest args)
@@ -126,7 +126,7 @@
              (apply 'call-process-region (point-min) (point)
                     shell-file-name
                     nil (list standard-output nil) nil
-                    (list* shell-command-switch shell-command
+                    (cl-list* shell-command-switch shell-command
                            ocp-index-path args))))
         (when (= 127 ret)
           (error "Could not find the Ocp-index program %S" ocp-index-path))))))
@@ -386,7 +386,7 @@ and greps in any OCaml source files from there. "
               (ocp-index-jump-to-loc (car locs) other-window)
               (cdr locs))))
     (let ((next (ocp-index-jump-to-definition (ocp-index-symbol-at-point) sig other-window)))
-      (setq this-command (list* name next)))))
+      (setq this-command (cl-list* name next)))))
 
 (defun ocp-index-jump-to-definition-at-point ()
   (interactive nil) (ocp-index-jump 'ocp-index-jump-to-definition-at-point nil nil))
