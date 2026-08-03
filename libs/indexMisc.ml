@@ -81,7 +81,9 @@ let key_to_modpath l =
    in
    List.rev_map (fun l -> key_to_string (List.rev l)) (aux [] [] l)
 
-let modpath_to_string path = String.concat "." path
+let modpath_to_string = function
+  | [] -> "."
+  | path -> String.concat "." path
 
 let parent_type id =
   match id.IndexTypes.kind with

@@ -581,7 +581,7 @@ let lookup_parents (parents:parents) path sig_path =
   let rec lookup = function
     | [] ->
         if debug_enabled then
-          debug "WARN: Module or sig reference %s not found a %s\n"
+          debug "WARN: Module or sig reference %s not found at %s\n"
             (modpath_to_string sig_path)
             (modpath_to_string path);
         IndexTrie.empty
