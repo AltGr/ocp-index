@@ -1336,7 +1336,7 @@ let fully_open_module ?(cleanup_path=false) ~qualify t path =
           if not (Sys.file_exists f) then mod_trie
           else
             let dir,base = Filename.dirname f, Filename.basename f in
-            let t = load_files ~qualify IndexTrie.empty [dir,base] in
+            let t = load_files ~qualify t [dir,base] in
             let t = IndexTrie.sub t tpath in
             IndexTrie.merge ~values:merge mod_trie t
       | Cmt _ -> mod_trie
